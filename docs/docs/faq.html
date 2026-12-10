@@ -70,7 +70,7 @@
 <h3 id="what-do-i-need-to-run-it">What do I need to run it?<a class="anchor" href="#what-do-i-need-to-run-it" aria-label="Link to this section">#</a></h3>
 <p>Node 24 or newer. <code>npm install</code>, <code>npm run build</code>, <code>npm start</code>. See <a href="getting-started.html">Getting started</a>.</p>
 <h3 id="npx-pulse-trenches-fails-what-should-i-run"><code>npx pulse-trenches</code> fails. What should I run?<a class="anchor" href="#npx-pulse-trenches-fails-what-should-i-run" aria-label="Link to this section">#</a></h3>
-<p>The package has two commands, so name the package explicitly: <code>npx -y -p pulse-trenches pulse</code>. The MCP server is <code>npx -y -p pulse-trenches pulse-mcp</code>.</p>
+<p>From version 0.1.1 <code>npx pulse-trenches</code> runs the CLI directly. On 0.1.0 the package had more than one command, so <code>npx</code> could not pick one: name the package explicitly with <code>npx -y -p pulse-trenches pulse</code>, which works on every version. The MCP server is <code>npx -y -p pulse-trenches pulse-mcp</code>.</p>
 <h3 id="the-dashboard-is-empty">The dashboard is empty.<a class="anchor" href="#the-dashboard-is-empty" aria-label="Link to this section">#</a></h3>
 <p>It fills after the first collection cycle finishes, usually within a minute or two. Check <code>curl localhost:8787/api/health</code>. A <code>lastCycle</code> of <code>null</code> means no cycle has completed yet. Check the process logs for source failures.</p>
 <h3 id="why-does-stream-say-null-in-the-health-check">Why does <code>stream</code> say <code>null</code> in the health check?<a class="anchor" href="#why-does-stream-say-null-in-the-health-check" aria-label="Link to this section">#</a></h3>

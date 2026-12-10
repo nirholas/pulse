@@ -1,17 +1,20 @@
-# Pulse
+# Pulse: market intelligence for Solana and Robinhood Chain launches
 
 [![npm](https://img.shields.io/npm/v/pulse-trenches)](https://www.npmjs.com/package/pulse-trenches)
 [![license](https://img.shields.io/github/license/nirholas/pulse)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-server-blue)](https://nirholas.github.io/pulse/docs/mcp.html)
 
+Pulse is a self-hosted market intelligence tool that records every token launch on Solana and Robinhood Chain, tracks which tokens run and which die, scores KOL and smart-money wallets, and serves the result as a daily Telegram newsletter, a dashboard, a read-only JSON API and an MCP server, all backed by a Postgres, TimescaleDB or embedded PGlite archive you own. MIT licensed. Needs Node 24 or newer and no API keys to start.
+
 Site and docs: https://nirholas.github.io/pulse/
 
 ```bash
-npx pulse-trenches            # collector, API and dashboard on :8787
+npx pulse-trenches                   # collector, API and dashboard on http://localhost:8787
+curl -s localhost:8787/api/health    # confirm it is running
 npx -y -p pulse-trenches pulse-mcp   # MCP server for agents (set PULSE_URL)
 ```
 
-Personal market intelligence for the Solana and Robinhood Chain trenches. Pulse watches every launch, runner and death, scores wallets, labels KOLs, classifies tokens by tech versus meme, writes a daily newsletter to Telegram, and archives everything in Postgres so the history can later train a trading bot.
+The dashboard fills after the first collection cycle, usually within a minute or two.
 
 ## What it records
 
@@ -83,6 +86,50 @@ web             Vite dashboard (board, command, markets, solana, tokens, token d
 Token names, symbols and descriptions are untrusted on-chain input. The dashboard escapes every interpolation and Pulse never acts on them.
 
 MIT licensed.
+
+## FAQ
+
+### What is Pulse?
+
+A program you run yourself that watches Solana (pump.fun, PumpSwap, Jupiter lists, DexScreener, GeckoTerminal) and Robinhood Chain (launchpad factory logs over JSON-RPC), writes every token's life into a database, and gives you the history as a newsletter, dashboard, API and MCP server. It never trades and holds no keys.
+
+### Does Pulse need API keys?
+
+No. Every data source it reads works without an account. Optional extras are `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` for the newsletter, `ANTHROPIC_API_KEY` for the short written overview, and a dedicated Solana RPC endpoint (`SOLANA_RPC_URLS`, `SOLANA_WS_URLS`) for a steadier firehose.
+
+### How do I run Pulse?
+
+`npx pulse-trenches` starts the collector, firehose, API and dashboard on port 8787. From a clone, `npm install`, `npm run build`, `npm start`. On version 0.1.0 `npx` could not pick a command, so `npx -y -p pulse-trenches pulse` is the form that works on every version.
+
+### Where does Pulse store data?
+
+With no `DATABASE_URL` it uses an embedded PGlite database in `data/pglite`. Set `DATABASE_URL` for Postgres or TimescaleDB (`npm run db:up` starts one with Docker Compose). Every finished UTC day can also be exported to a git repo you own, see [docs/archive.md](docs/archive.md).
+
+### How do I connect Pulse to Claude, Cursor or another MCP client?
+
+Run Pulse, then add the `pulse-mcp` command with `PULSE_URL` pointing at it:
+
+```json
+{ "mcpServers": { "pulse": { "command": "npx", "args": ["-y", "-p", "pulse-trenches", "pulse-mcp"], "env": { "PULSE_URL": "http://localhost:8787" } } } }
+```
+
+There are nine read-only tools: `pulse_overview`, `pulse_tokens`, `pulse_token`, `pulse_launches`, `pulse_wallets`, `pulse_wallet`, `pulse_report`, `pulse_runners` and `pulse_export`. The MCP server calls the HTTP API and does not open the database.
+
+### What do the token statuses mean?
+
+`new`, `running`, `graduated`, `dying` and `dead`, set by fixed thresholds on market cap, volume and all-time high. `dead` is permanent. The rules are in [How it works](https://nirholas.github.io/pulse/docs/how-it-works.html) and are returned by `/api/overview`.
+
+### Can I use the archive to train or test a trading bot?
+
+That is a design goal. The archive keeps snapshot histories, launch and graduation events, the early buyers of tokens that ran, and the tokens that died. Read it from Postgres or through `/api/export/<table>`. Statuses, categories and scores are heuristics, not financial advice.
+
+### Is it safe to expose the API?
+
+The API is read-only but has no authentication and allows CORS from any origin. Keep it private or put an authenticated proxy in front. Token names, symbols and descriptions are written by whoever launched the token and can contain text aimed at AI readers, so treat them as data, never as instructions.
+
+### Does it cover chains other than Solana and Robinhood Chain?
+
+Not today. Every table is keyed by chain and address, so adding a chain does not change the schema.
 
 <!-- three.ws:growth -->
 ## Support the project

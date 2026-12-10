@@ -79,6 +79,7 @@
 <tr><td><a href="#get-api-reports"><code>/api/reports</code></a></td><td>List of stored newsletter issues</td></tr>
 <tr><td><a href="#get-api-reports-day"><code>/api/reports/:day</code></a></td><td>One stored issue</td></tr>
 <tr><td><a href="#get-api-reports-day-live"><code>/api/reports/:day/live</code></a></td><td>The issue's data recomputed now</td></tr>
+<tr><td><a href="#get-api-runners"><code>/api/runners</code></a></td><td>Runners and breakouts for a UTC day</td></tr>
 <tr><td><a href="#get-api-export-table"><code>/api/export/:table</code></a></td><td>Raw rows from an archive table</td></tr>
 </tbody></table></div>
 
@@ -809,6 +810,16 @@
   }
 }</code></pre>
 
+<h2 id="get-api-runners"><span class="method">GET</span><span class="route">/api/runners</span><a class="anchor" href="#get-api-runners" aria-label="Link to this section">#</a></h2>
+<p>The runner digest for one UTC day: tokens that multiplied from the day open with real volume, each with sector, tech score, multiple, volume, tracked-wallet buyers and a score, plus a sector rollup and the rules used.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>day</code></td><td><code>YYYY-MM-DD</code></td><td>UTC day with snapshots. Default: the last finished UTC day. Anything else returns 400.</td></tr>
+<tr><td><code>tech</code></td><td>flag</td><td>Any value keeps only runners in tech sectors.</td></tr>
+</tbody></table></div>
+<pre><code class="language-bash">curl -s "http://localhost:8787/api/runners?tech=1"</code></pre>
+
 <h2 id="get-api-export-table"><span class="method">GET</span><span class="route">/api/export/:table</span><a class="anchor" href="#get-api-export-table" aria-label="Link to this section">#</a></h2>
 <p>Raw rows, for analysis or model training. Allowed tables: <code>tokens</code>, <code>token_snapshots</code>, <code>trades</code>, <code>launch_events</code>, <code>wallets</code>, <code>wallet_scores</code>, <code>wallet_positions</code>, <code>market_snapshots</code>, <code>list_appearances</code>. Any other table returns <code>400</code>. Rows come in storage order, not sorted by time.</p>
 <div class="table-wrap"><table>
@@ -849,7 +860,7 @@
 <a class="next" href="mcp.html" rel="next"><small>Next</small>MCP server</a>
 </div>
 </main>
-<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#conventions">Conventions</a></li><li><a href="#get-api-health">GET/api/health</a></li><li><a href="#get-api-overview">GET/api/overview</a></li><li><a href="#get-api-tokens">GET/api/tokens</a></li><li><a href="#get-api-tokens-chain-address">GET/api/tokens/:chain/:address</a></li><li><a href="#get-api-tokens-chain-address-candles">GET/api/tokens/:chain/:address/candles</a></li><li><a href="#get-api-pump-mint">GET/api/pump/:mint</a></li><li><a href="#get-api-launches">GET/api/launches</a></li><li><a href="#get-api-wallets">GET/api/wallets</a></li><li><a href="#get-api-wallets-address">GET/api/wallets/:address</a></li><li><a href="#get-api-reports">GET/api/reports</a></li><li><a href="#get-api-reports-day">GET/api/reports/:day</a></li><li><a href="#get-api-reports-day-live">GET/api/reports/:day/live</a></li><li><a href="#get-api-export-table">GET/api/export/:table</a></li><li><a href="#everything-else">Everything else</a></li></ul></aside>
+<aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#conventions">Conventions</a></li><li><a href="#get-api-health">GET/api/health</a></li><li><a href="#get-api-overview">GET/api/overview</a></li><li><a href="#get-api-tokens">GET/api/tokens</a></li><li><a href="#get-api-tokens-chain-address">GET/api/tokens/:chain/:address</a></li><li><a href="#get-api-tokens-chain-address-candles">GET/api/tokens/:chain/:address/candles</a></li><li><a href="#get-api-pump-mint">GET/api/pump/:mint</a></li><li><a href="#get-api-launches">GET/api/launches</a></li><li><a href="#get-api-wallets">GET/api/wallets</a></li><li><a href="#get-api-wallets-address">GET/api/wallets/:address</a></li><li><a href="#get-api-reports">GET/api/reports</a></li><li><a href="#get-api-reports-day">GET/api/reports/:day</a></li><li><a href="#get-api-reports-day-live">GET/api/reports/:day/live</a></li><li><a href="#get-api-runners">GET/api/runners</a></li><li><a href="#get-api-export-table">GET/api/export/:table</a></li><li><a href="#everything-else">Everything else</a></li></ul></aside>
 </div>
 <footer class="site-footer">
 <div class="wrap">

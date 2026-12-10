@@ -1506,9 +1506,9 @@ Source: https://nirholas.github.io/pulse/docs/mcp.html
 
 # MCP server
 
-The Pulse MCP server is a small stdio process that turns the JSON API into eight read-only tools. Your agent can then screen tokens, inspect a wallet or read the latest newsletter without you pasting data.
+The Pulse MCP server is a small stdio process that turns the JSON API into nine read-only tools. Your agent can then screen tokens, inspect a wallet or read the latest newsletter without you pasting data.
 
-The Pulse MCP server is a small stdio process that turns the JSON API into eight read-only tools. Your agent can then screen tokens, inspect a wallet or read the latest newsletter without you pasting data.
+The Pulse MCP server is a small stdio process that turns the JSON API into nine read-only tools. Your agent can then screen tokens, inspect a wallet or read the latest newsletter without you pasting data.
 
 ### How it works
 
@@ -1869,7 +1869,7 @@ Node 24 or newer. `npm install`, `npm run build`, `npm start`. See [Getting star
 
 ### `npx pulse-trenches` fails. What should I run?
 
-The package has two commands, so name the package explicitly: `npx -y -p pulse-trenches pulse`. The MCP server is `npx -y -p pulse-trenches pulse-mcp`.
+From version 0.1.1 `npx pulse-trenches` runs the CLI directly. On 0.1.0 the package had more than one command, so `npx` could not pick one: name the package explicitly with `npx -y -p pulse-trenches pulse`, which works on every version. The MCP server is `npx -y -p pulse-trenches pulse-mcp`.
 
 ### The dashboard is empty.
 
